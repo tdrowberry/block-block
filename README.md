@@ -101,6 +101,18 @@ Block searches for his triangle son, who has set out because he feels different.
 
 ## Animated story scenes (1.4.0)
 
-Twenty captioned animated clips and a final reunion replace the static story cards. The rigid green Block and golden Triangle move, gesture, leave notes, follow clues, and hug in illustrated world settings. `cutscenes.js` contains the shots and dialogue; `film-player.js` draws the characters and drives one shared animation/caption clock. No voice tracks or video downloads are needed, and the clips work offline.
+Twenty captioned animated clips and a final reunion replace the static story cards. The rigid green Block and golden Triangle move, gesture, leave notes, follow clues, and hug in illustrated world settings. `cutscenes.js` contains the shots and dialogue; `film-player.js` drives one shared animation/caption clock. No voice tracks or video downloads are needed, and the clips work offline.
 
 World-opening levels play their clip before the puzzle. Scene buttons replay a single clip. Story line plays all reached clips continuously from the beginning, stopping at the unlocked frontier; completing level 100 unlocks the complete movie and automatically shows the reunion. Pause, replay, next-caption, previous/next-scene and exit controls remain available. Backgrounding freezes the clock, and reduced-motion preferences suppress character motion.
+
+## Smoother story and board effects
+
+The story clips now play as one continuous movie. A narrator opens each clip where the last one ended, scenes dissolve into each other instead of cutting, and a moving camera follows the characters through painted sets with their own light and weather. `film-motion.js` works out where the cast and camera are at any instant, `film-scenery.js` paints the sets, and `film-actors.js` draws the cast, props and thought bubbles. Phones that cannot keep up switch to a smaller picture on their own. `STORY.md` holds the full script.
+
+`board-effects.js` holds the puzzle board's visuals. It never changes a rule, a state or a move count:
+
+- Portals charge up, fold the block into a beam of light, send it across to the matching portal, and ripple light outward from tile to tile.
+- A cracked tile under a tall block glows, splits into pieces and drops through the floor with the block. Each tile keeps its own crack pattern.
+- Blocks tip over the edge they lost, sink into the exit with a burst of light, and land with a small thud. Bridges unfold from their switch.
+
+Both respect the reduced-motion setting. `npm test` checks that nobody jumps between shots, every change of time or place is explained on screen, the camera stays inside each set, and the pieces of a cracked tile add up to the whole tile.
