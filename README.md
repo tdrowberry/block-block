@@ -116,3 +116,16 @@ The story clips now play as one continuous movie. A narrator opens each clip whe
 - Blocks tip over the edge they lost, sink into the exit with a burst of light, and land with a small thud. Bridges unfold from their switch.
 
 Both respect the reduced-motion setting. `npm test` checks that nobody jumps between shots, every change of time or place is explained on screen, the camera stays inside each set, and the pieces of a cracked tile add up to the whole tile.
+
+## Music and a livelier world
+
+The game now has twelve original songs. `songs.js` is the score, written as notes and chords, and `music.js` plays it with instruments made in code, so there are no audio files to download or license and everything works offline.
+
+- Each of the eight color worlds has its own song. When a color comes back in a later world, its song returns in a new key with a different lead instrument. After two rounds the game moves on to another song.
+- The menu plays Block and Triangle's bedtime song. Story scenes play sad, traveling and happy versions of it, and the two of them hum it to each other in the clips where they sing.
+- Sound effects are tuned to the song that is playing. The music steps back for falls, wins and hums, and sounds distant behind the help and Tip windows.
+- Sound is on for new players and starts with the first tap, because browsers do not allow it sooner. Anyone who turned sound off keeps it off. Settings has a switch, separate music and effects volumes, and a Next song button.
+
+`world-backdrops.js` paints a quiet moving scene behind each world: leaves and fireflies, fish and bubbles, a low sun, lanterns, petals, wheat, a night city and falling sweets. `menu-hero.js` runs the menu picture, where Block and Triangle wave, hop, sing and hug, and jump when tapped. On the board, the block drops back in after a fall, squashes on landing and hops when left alone while the exit sends out a ripple. Cracked tiles glow under weight, and the Tip trail flows toward the exit with a ghost block rolling the route. Screens, windows and the win card all move in and out. Reduced motion turns this movement off.
+
+The tests read the music too: every bar is full, every tune stays in key without clashing with its chords, every instrument is in tune, and a song keeps playing through loops, sleep and mute.

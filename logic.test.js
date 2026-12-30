@@ -1,6 +1,9 @@
 import './story.test.js';
 import './cutscenes.test.js';
 import './film-motion.test.js';
+import './songs.test.js';
+import './music.test.js';
+import './scenes.test.js';
 import './board-effects.test.js';
 import './master.test.js';
 import './tips.test.js';

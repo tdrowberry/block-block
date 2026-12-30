@@ -53,7 +53,7 @@ export function drawFilm(canvas,film,time,reduced=false,opening=null){
  c.restore();return frame;
 }
 
-export function createFilmPlayer(root,{onEnded=()=>{},reduced=false}={}){
+export function createFilmPlayer(root,{onEnded=()=>{},onShot=()=>{},onPlaying=()=>{},reduced=false}={}){
  root.innerHTML='<div class="film-screen"><canvas width="1200" height="675" role="img" aria-label="Animated story scene"></canvas></div><div class="film-caption" aria-live="polite" aria-atomic="true"><span class="film-speaker"></span><p></p></div><div class="film-controls"><button type="button" data-action="pause">Pause</button><button type="button" data-action="replay">Replay clip</button><button type="button" data-action="caption">Next caption →</button></div><progress class="film-progress" max="1" value="0" aria-label="Scene playback progress"></progress><span class="film-status" role="status"></span>';
  const canvas=root.querySelector('canvas'),box=root.querySelector('.film-caption'),speaker=root.querySelector('.film-speaker'),caption=root.querySelector('.film-caption p'),pause=root.querySelector('[data-action="pause"]'),next=root.querySelector('[data-action="caption"]'),bar=root.querySelector('progress'),status=root.querySelector('.film-status');
  let film=films[0],time=0,running=false,raf=0,last=null,captionIndex=-1,ended=false,opening=null,pace=16;
@@ -61,13 +61,13 @@ export function createFilmPlayer(root,{onEnded=()=>{},reduced=false}={}){
   speaker.textContent=shot.speaker;caption.textContent=shot.text;box.dataset.speaker=shot.speaker.split(' ')[0].toLowerCase();canvas.setAttribute('aria-label',`${shot.bridge?shot.bridge+' ':''}${shot.speaker}: ${shot.text}`);
   if(!reduced)for(const line of [speaker,caption])line.animate?.([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
  }
- function paint(){const frame=drawFilm(canvas,film,time,reduced,opening);if(frame.index!==captionIndex){captionIndex=frame.index;say(frame.shot)}bar.value=time/filmDuration(film);pause.textContent=ended?'Play again':running?'Pause':'Play';pause.setAttribute('aria-label',running?'Pause scene':ended?'Play scene again':'Play scene');next.disabled=ended;return frame}
+ function paint(){const frame=drawFilm(canvas,film,time,reduced,opening);if(frame.index!==captionIndex){captionIndex=frame.index;say(frame.shot);onShot(frame.shot)}bar.value=time/filmDuration(film);pause.textContent=ended?'Play again':running?'Pause':'Play';pause.setAttribute('aria-label',running?'Pause scene':ended?'Play scene again':'Play scene');next.disabled=ended;return frame}
  function schedule(){if(running&&!raf)raf=requestAnimationFrame(tick)}
  function complete(){running=false;ended=true;status.textContent='Scene complete';paint();onEnded()}
  // A slower phone gets a smaller picture rather than a choppy one.
  function keepUp(step){pace+=(step-pace)*.04;if(pace>38&&canvas.width>800){canvas.width=800;canvas.height=450;pace=16}}
  function tick(now){raf=0;if(!running)return;if(!document.hidden){if(last!==null){time=Math.min(filmDuration(film),time+Math.min(100,now-last));keepUp(Math.min(100,now-last))}last=now;const frame=paint();if(frame.done){complete();return}}else last=null;schedule()}
- function play(){if(ended){time=0;ended=false;captionIndex=-1;opening=null}running=true;last=null;status.textContent='';paint();schedule()}
+ function play(){if(ended){time=0;ended=false;captionIndex=-1;opening=null}running=true;last=null;status.textContent='';onPlaying(true);paint();schedule()}
  function stop(){running=false;last=null;cancelAnimationFrame(raf);raf=0}
  // follow: dissolve straight out of the clip on screen instead of fading in.
  function load(index,{follow=false}={}){
@@ -75,7 +75,7 @@ export function createFilmPlayer(root,{onEnded=()=>{},reduced=false}={}){
   if(follow&&!reduced){opening=document.createElement('canvas');opening.width=canvas.width;opening.height=canvas.height;opening.getContext('2d').drawImage(canvas,0,0)}else opening=null;
   film=films[index];time=0;captionIndex=-1;ended=false;play();
  }
- const toggle=()=>{if(running){stop();paint()}else play()};
+ const toggle=()=>{if(running){stop();paint();onPlaying(false)}else play()};
  pause.onclick=toggle;canvas.onclick=toggle;
  root.querySelector('[data-action="replay"]').onclick=()=>{stop();time=0;captionIndex=-1;ended=false;opening=null;play()};
  next.onclick=()=>{const frame=sampleFilm(film,time);time=film.shots.slice(0,frame.index+1).reduce((n,s)=>n+s.duration,0);last=null;if(time>=filmDuration(film)){stop();complete()}else paint()};

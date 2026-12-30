@@ -104,10 +104,10 @@ export const films=[
  ]},
  {place:'music',light:'dawn',shots:[
   tell('Just before dawn, Triangle hummed to keep himself company.',{t:T(420,'sad','rest',{from:300})}),
-  shot('Triangle hums','Hmm hmm hmm… our little bedtime song.',{t:T(420,'hopeful','sing'),prop:'music'}),
+  shot('Triangle hums','Hmm hmm hmm… our little bedtime song.',{t:T(420,'hopeful','sing'),prop:'music',hum:'triangle'}),
   shot('Triangle thinks','I wish Dad were here to sing his part.',{t:T(440,'sad','think'),prop:'music',thought:'dad'}),
   shot('Block','I know that song!',{b:B(260,'hopeful','look',{from:120}),prop:'music',bridge:'Across the valley…'}),
-  shot('Block hums','Hmm hmm hmm… I’m right here, little one.',{b:B(600,'happy','sing'),prop:'music'})
+  shot('Block hums','Hmm hmm hmm… I’m right here, little one.',{b:B(600,'happy','sing'),prop:'music',hum:'block'})
  ]},
  {place:'ribbon',shots:[
   tell('The wind carried a second voice back.',{t:T(300,'curious','look'),prop:'music'}),
@@ -148,7 +148,7 @@ export const films=[
   tell('Only a few small paths lay between them now.',{b:B(250,'happy','rest'),t:T(620,'happy','rest')}),
   shot('Triangle','I’ll wait right here by the flowers.',{b:B(250,'happy','listen'),t:T(630,'happy','hop')}),
   shot('Block','Just a few little paths left!',{b:B(330,'determined','walk'),t:T(630,'happy','wave')}),
-  shot('Triangle hums','Hmm hmm hmm… our song sounds better together.',{b:B(350,'happy','sing'),t:T(600,'happy','sing'),prop:'music'}),
+  shot('Triangle hums','Hmm hmm hmm… our song sounds better together.',{b:B(350,'happy','sing'),t:T(600,'happy','sing'),prop:'music',hum:'both'}),
   shot('Block','You are my family. You are loved. Let’s go home.',{b:B(390,'happy','reach'),t:T(580,'happy','reach'),prop:'heart'})
  ]},
  {place:'garden',shots:[
